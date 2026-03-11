@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Tutorial Sistem Keuangan WA — Panduan Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8fc;--white:#ffffff;--border:#e4e8f0;
+  --text:#1a1d2e;--muted:#6b7280;--light:#f0f2f8;
+  --green:#00c07f;--green-bg:#e6f9f2;--green-dark:#00875a;
+  --blue:#2563eb;--blue-bg:#eff6ff;
+  --orange:#f59e0b;--orange-bg:#fffbeb;
+  --red:#ef4444;--red-bg:#fef2f2;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --font:'Sora',sans-serif;--mono:'JetBrains Mono',monospace;
+  --shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.1);
+  --r:14px;--rs:8px;
+}
+html{font-size:15px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--border);
+  padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.nav-logo{width:32px;height:32px;background:var(--green);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-links{display:flex;gap:4px}
+.nav-link{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;
+  color:var(--muted);cursor:pointer;transition:all .15s;text-decoration:none}
+.nav-link:hover,.nav-link.active{background:var(--green-bg);color:var(--green-dark)}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0f1c14 0%,#0d2118 50%,#111827 100%);
+  padding:80px 24px 100px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,192,127,.2) 0%,transparent 70%)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;
+  background:rgba(0,192,127,.15);border:1px solid rgba(0,192,127,.3);
+  border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;
+  color:#4ade80;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;color:#fff;
+  line-height:1.15;letter-spacing:-.5px;margin-bottom:16px}
+.hero h1 span{color:#4ade80}
+.hero p{font-size:16px;color:rgba(255,255,255,.6);max-width:560px;margin:0 auto 36px}
+.hero-steps{display:flex;justify-content:center;gap:0;flex-wrap:wrap;max-width:700px;margin:0 auto}
+.hs{display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  font-size:12px;font-weight:600;color:rgba(255,255,255,.8)}
+.hs:first-child{border-radius:10px 0 0 10px}
+.hs:last-child{border-radius:0 10px 10px 0}
+.hs-n{width:22px;height:22px;border-radius:50%;background:var(--green);
+  color:#000;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hs-arr{color:rgba(255,255,255,.3);font-size:10px;padding:0 2px}
+
+/* ── MAIN LAYOUT ── */
+.container{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+
+/* ── PROGRESS BAR ── */
+.progress-nav{display:flex;gap:6px;margin-bottom:48px;flex-wrap:wrap}
+.pn{flex:1;min-width:80px;padding:10px 12px;background:var(--white);
+  border:2px solid var(--border);border-radius:10px;text-align:center;
+  cursor:pointer;transition:all .2s;font-size:11px;font-weight:700;color:var(--muted)}
+.pn:hover{border-color:var(--green);color:var(--green)}
+.pn.done{background:var(--green-bg);border-color:var(--green);color:var(--green-dark)}
+.pn.active{background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 4px 12px rgba(0,192,127,.3)}
+.pn-num{font-size:16px;margin-bottom:3px}
+
+/* ── SECTION ── */
+.section{margin-bottom:56px;scroll-margin-top:80px}
+.section-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.section-num{width:44px;height:44px;border-radius:12px;background:var(--green);
+  color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,192,127,.3)}
+.section-title h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.section-title p{font-size:13px;color:var(--muted)}
+
+/* ── STEPS ── */
+.steps-list{display:flex;flex-direction:column;gap:0}
+.step-item{display:flex;gap:16px;position:relative}
+.step-item:not(:last-child)::before{content:'';position:absolute;
+  left:19px;top:44px;width:2px;bottom:-8px;background:var(--border)}
+.step-dot{width:40px;height:40px;border-radius:50%;background:var(--white);
+  border:2px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;color:var(--muted);flex-shrink:0;
+  transition:all .3s;cursor:pointer;z-index:1}
+.step-item.done .step-dot{background:var(--green);border-color:var(--green);color:#fff}
+.step-body{flex:1;padding-bottom:24px}
+.step-title{font-size:15px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:12px}
+
+/* ── CARDS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+
+/* ── ALERT BOXES ── */
+.alert{border-radius:10px;padding:14px 16px;margin:12px 0;font-size:13px;line-height:1.6;
+  display:flex;gap:10px;align-items:flex-start}
+.alert-ico{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert.tip{background:var(--blue-bg);border:1px solid #bfdbfe;color:#1e40af}
+.alert.warn{background:var(--orange-bg);border:1px solid #fde68a;color:#92400e}
+.alert.success{background:var(--green-bg);border:1px solid #a7f3d0;color:#065f46}
+.alert.info{background:var(--purple-bg);border:1px solid #ddd6fe;color:#5b21b6}
+
+/* ── CODE BLOCKS ── */
+.code-block{background:#1a1d2e;border-radius:10px;overflow:hidden;margin:12px 0}
+.code-header{padding:10px 14px;background:#252840;display:flex;align-items:center;
+  justify-content:space-between;font-size:11px;font-weight:700;color:#a0a8d0;font-family:var(--mono)}
+.code-copy{background:rgba(255,255,255,.1);border:none;border-radius:4px;
+  padding:3px 8px;color:#a0a8d0;font-size:10px;cursor:pointer;font-family:var(--font);
+  transition:all .15s}
+.code-copy:hover{background:var(--green);color:#000}
+.code-body{padding:14px;font-family:var(--mono);font-size:12.5px;color:#e2e8f0;
+  line-height:1.7;overflow-x:auto}
+.code-body .kw{color:#4ade80}
+.code-body .str{color:#fbbf24}
+.code-body .cm{color:#6b7280;font-style:italic}
+
+/* ── WA PREVIEW ── */
+.wa-preview{background:#0a1628;border-radius:12px;padding:20px;margin:12px 0}
+.wa-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;
+  padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wa-avatar{width:36px;height:36px;background:var(--green);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px}
+.wa-name{font-size:13px;font-weight:700;color:#fff}
+.wa-status{font-size:10px;color:#4ade80}
+.wa-bubble{background:#1e3a2f;border-radius:0 10px 10px 10px;padding:12px 14px;
+  font-size:12.5px;color:#e2e8f0;line-height:1.7;font-family:var(--mono);
+  white-space:pre-line;max-width:380px;position:relative}
+.wa-bubble::before{content:'';position:absolute;top:0;left:-8px;
+  border:8px solid transparent;border-right-color:#1e3a2f;border-top:0}
+.wa-time{font-size:10px;color:rgba(255,255,255,.4);text-align:right;margin-top:6px}
+.wa-sent{background:#1a3a5c;border-radius:10px 0 10px 10px;margin-left:auto}
+.wa-sent::before{display:none}
+.wa-sent::after{content:'';position:absolute;top:0;right:-8px;
+  border:8px solid transparent;border-left-color:#1a3a5c;border-top:0}
+
+/* ── COMMAND TABLE ── */
+.cmd-table{width:100%;border-collapse:collapse}
+.cmd-table th{background:var(--light);padding:10px 14px;font-size:11px;
+  font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);
+  text-align:left;border-bottom:2px solid var(--border)}
+.cmd-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:top}
+.cmd-table tr:last-child td{border-bottom:none}
+.cmd-table tr:hover td{background:var(--light)}
+.cmd-pill{display:inline-block;background:#1a1d2e;color:#4ade80;
+  font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px;font-weight:500}
+
+/* ── DASHBOARD DEMO ── */
+.demo-wrap{background:#0f1117;border-radius:16px;padding:24px;margin:16px 0;
+  border:1px solid #2a2f45}
+.demo-title{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#4ade80;
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.demo-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media(max-width:600px){.demo-kpis{grid-template-columns:repeat(2,1fr)}}
+.demo-kpi{background:#181c27;border:1px solid #2a2f45;border-radius:10px;padding:14px;position:relative;overflow:hidden}
+.demo-kpi::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--c,#00c07f)}
+.demo-kpi-ico{font-size:18px;margin-bottom:6px}
+.demo-kpi-lbl{font-size:10px;font-weight:700;color:#7b82a0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px}
+.demo-kpi-val{font-size:16px;font-weight:800;color:var(--c,#00c07f);font-family:var(--mono)}
+.demo-kpi-sub{font-size:10px;color:#7b82a0;margin-top:3px}
+.demo-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.demo-bars{grid-template-columns:1fr}}
+.demo-card{background:#181c27;border:1px solid #2a2f45;border-radius:10px;padding:14px}
+.demo-card-title{font-size:10px;font-weight:700;color:#7b82a0;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.demo-bar-item{margin-bottom:10px}
+.demo-bar-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.demo-bar-name{color:#e8eaf6;font-weight:600}
+.demo-bar-val{color:#7b82a0;font-family:var(--mono)}
+.demo-bar-track{background:#2a2f45;border-radius:3px;height:6px;overflow:hidden}
+.demo-bar-fill{height:100%;border-radius:3px;transition:width 1.5s cubic-bezier(.4,0,.2,1)}
+
+/* ── FAQ ── */
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:10px;
+  margin-bottom:8px;overflow:hidden}
+.faq-q{padding:16px 18px;font-size:14px;font-weight:700;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;transition:background .15s}
+.faq-q:hover{background:var(--light)}
+.faq-q.open{background:var(--green-bg);color:var(--green-dark)}
+.faq-arr{font-size:12px;transition:transform .2s;color:var(--muted)}
+.faq-q.open .faq-arr{transform:rotate(180deg);color:var(--green)}
+.faq-a{padding:0 18px;max-height:0;overflow:hidden;transition:all .3s;font-size:13px;color:var(--muted);line-height:1.7}
+.faq-a.open{padding:0 18px 16px;max-height:400px}
+
+/* ── DONE BUTTON ── */
+.done-btn{display:flex;align-items:center;gap:6px;background:var(--green-bg);
+  border:1px solid var(--green);border-radius:8px;padding:8px 14px;
+  font-family:var(--font);font-size:12px;font-weight:700;color:var(--green-dark);
+  cursor:pointer;transition:all .15s;margin-top:8px}
+.done-btn:hover{background:var(--green);color:#fff}
+.done-btn.checked{background:var(--green);color:#fff}
+
+/* ── TAG ── */
+.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700}
+.tag-new{background:#fef9c3;color:#854d0e}
+.tag-req{background:#fee2e2;color:#991b1b}
+.tag-opt{background:#e0e7ff;color:#3730a3}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hero{padding:56px 16px 72px}
+  .container{padding:36px 16px 60px}
+  .section-header{gap:12px}
+  .section-num{width:36px;height:36px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">💰</div>
+    Sistem Keuangan WA
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#persiapan">Persiapan</a>
+    <a class="nav-link" href="#spreadsheet">Spreadsheet</a>
+    <a class="nav-link" href="#appsscript">Apps Script</a>
+    <a class="nav-link" href="#fonnte">Fonnte</a>
+    <a class="nav-link" href="#netlify">Dashboard</a>
+    <a class="nav-link" href="#perintah">Perintah WA</a>
+    <a class="nav-link" href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📖 Panduan Lengkap untuk Pemula</div>
+  <h1>Cara Setup<br><span>Sistem Keuangan WA</span></h1>
+  <p>Panduan langkah demi langkah dari nol — cocok untuk yang belum pernah pakai Google Sheets, Apps Script, atau Fonnte sekalipun.</p>
+  <div class="hero-steps">
+    <div class="hs"><span class="hs-n">1</span> Buat Akun Google</div>
+    <div class="hs-arr">›</div>
+    <div class="hs"><span class="hs-n">2</span> Setup Spreadsheet</div>
+    <div class="hs-arr">›</div>
+    <div class="hs"><span class="hs-n">3</span> Deploy Apps Script</div>
+    <div class="hs-arr">›</div>
+    <div class="hs"><span class="hs-n">4</span> Setup Fonnte</div>
+    <div class="hs-arr">›</div>
+    <div class="hs"><span class="hs-n">5</span> Pasang Dashboard</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- PROGRESS -->
+<div class="progress-nav">
+  <div class="pn active" onclick="scrollTo('persiapan')"><div class="pn-num">🔑</div>Persiapan</div>
+  <div class="pn" onclick="scrollTo('spreadsheet')"><div class="pn-num">📊</div>Spreadsheet</div>
+  <div class="pn" onclick="scrollTo('appsscript')"><div class="pn-num">⚙️</div>Apps Script</div>
+  <div class="pn" onclick="scrollTo('fonnte')"><div class="pn-num">📱</div>Fonnte</div>
+  <div class="pn" onclick="scrollTo('netlify')"><div class="pn-num">🌐</div>Dashboard</div>
+  <div class="pn" onclick="scrollTo('perintah')"><div class="pn-num">💬</div>Perintah WA</div>
+  <div class="pn" onclick="scrollTo('faq')"><div class="pn-num">❓</div>FAQ</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 0: PERSIAPAN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="persiapan">
+  <div class="section-header">
+    <div class="section-num">0</div>
+    <div class="section-title">
+      <h2>Persiapan — Yang Kamu Butuhkan</h2>
+      <p>Sebelum mulai, pastikan kamu punya semua ini</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">✅ Checklist Persiapan</div>
+    <div style="display:grid;gap:10px">
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)"/>
+        Smartphone dengan WhatsApp aktif
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)"/>
+        Komputer atau laptop (untuk setup awal saja)
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)"/>
+        Akun Google (Gmail) — <a href="https://accounts.google.com/signup" target="_blank" style="color:var(--blue)">daftar gratis di sini</a>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)"/>
+        Akun Fonnte — <a href="https://fonnte.com" target="_blank" style="color:var(--blue)">daftar gratis di fonnte.com</a>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;font-weight:600">
+        <input type="checkbox" style="width:18px;height:18px;accent-color:var(--green)"/>
+        Akun Netlify — <a href="https://netlify.com" target="_blank" style="color:var(--blue)">daftar gratis di netlify.com</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="alert tip">
+    <div class="alert-ico">💡</div>
+    <div><strong>Estimasi waktu setup:</strong> 30–45 menit untuk pertama kali. Setup berikutnya (untuk klien baru) hanya 10–15 menit karena sudah terbiasa.</div>
+  </div>
+
+  <div class="alert warn">
+    <div class="alert-ico">⚠️</div>
+    <div><strong>Penting:</strong> Semua setup dilakukan di komputer/laptop, bukan di HP. Setelah setup selesai, penggunaan sehari-hari bisa dari HP lewat WhatsApp.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 1: SPREADSHEET -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="spreadsheet">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">
+      <h2>Buat Google Spreadsheet</h2>
+      <p>Spreadsheet ini akan menjadi "database" tempat semua transaksi tersimpan</p>
+    </div>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item" id="s1-1">
+      <div class="step-dot" onclick="markDone(this)">1</div>
+      <div class="step-body">
+        <div class="step-title">Buka Google Sheets</div>
+        <div class="step-desc">Buka browser → pergi ke <strong>sheets.google.com</strong> → login dengan akun Google kamu → klik tombol <strong>"+ Blank"</strong> (atau "Buat Spreadsheet Baru")</div>
+        <div class="alert success"><div class="alert-ico">✅</div><div>Spreadsheet kosong baru akan terbuka dengan nama "Untitled spreadsheet"</div></div>
+        <button class="done-btn" onclick="markStep(this,'s1-1')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s1-2">
+      <div class="step-dot" onclick="markDone(this)">2</div>
+      <div class="step-body">
+        <div class="step-title">Buat 4 Tab/Sheet</div>
+        <div class="step-desc">Di bagian bawah ada tab bertuliskan "Sheet1". Kamu perlu membuat 4 tab dengan nama persis:</div>
+        <div class="card">
+          <div class="card-title">📋 Tab yang Harus Dibuat</div>
+          <table style="width:100%;font-size:13px;border-collapse:collapse">
+            <tr style="background:var(--light)">
+              <th style="padding:8px 12px;text-align:left;font-size:11px;text-transform:uppercase;color:var(--muted)">Nama Tab</th>
+              <th style="padding:8px 12px;text-align:left;font-size:11px;text-transform:uppercase;color:var(--muted)">Fungsi</th>
+              <th style="padding:8px 12px;text-align:left;font-size:11px;text-transform:uppercase;color:var(--muted)">Wajib?</th>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px"><span class="cmd-pill">DATA</span></td>
+              <td style="padding:10px 12px">Semua transaksi tersimpan di sini</td>
+              <td style="padding:10px 12px"><span class="tag tag-req">Wajib</span></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px"><span class="cmd-pill">LOG</span></td>
+              <td style="padding:10px 12px">Log semua pesan WA masuk</td>
+              <td style="padding:10px 12px"><span class="tag tag-req">Wajib</span></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px"><span class="cmd-pill">TABUNGAN</span></td>
+              <td style="padding:10px 12px">Data tabungan</td>
+              <td style="padding:10px 12px"><span class="tag tag-req">Wajib</span></td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px"><span class="cmd-pill">SETTING</span></td>
+              <td style="padding:10px 12px">Konfigurasi (target tabungan dll)</td>
+              <td style="padding:10px 12px"><span class="tag tag-req">Wajib</span></td>
+            </tr>
+          </table>
+        </div>
+        <div class="step-desc" style="margin-top:8px">Cara buat tab baru: klik ikon <strong>"+"</strong> di pojok kiri bawah → klik 2x pada nama tab → ketik nama → Enter</div>
+        <div class="alert warn"><div class="alert-ico">⚠️</div><div><strong>Huruf harus BESAR semua!</strong> DATA bukan data, LOG bukan log. Kalau salah, bot tidak bisa menyimpan transaksi.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s1-2')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s1-3">
+      <div class="step-dot" onclick="markDone(this)">3</div>
+      <div class="step-body">
+        <div class="step-title">Tambah Header di Tab DATA</div>
+        <div class="step-desc">Klik tab <strong>DATA</strong> → klik sel A1 → isi header berikut di baris pertama:</div>
+        <div class="code-block">
+          <div class="code-header">Isi baris 1 di tab DATA <button class="code-copy" onclick="copyText('TANGGAL\tTIPE\tKATEGORI\tJUMLAH\tKETERANGAN\tNOMOR\tKELOMPOK\tAKUN')">Copy</button></div>
+          <div class="code-body">A1: <span class="str">TANGGAL</span>  &nbsp;B1: <span class="str">TIPE</span>  &nbsp;C1: <span class="str">KATEGORI</span>  &nbsp;D1: <span class="str">JUMLAH</span>
+E1: <span class="str">KETERANGAN</span>  &nbsp;F1: <span class="str">NOMOR</span>  &nbsp;G1: <span class="str">KELOMPOK</span>  &nbsp;H1: <span class="str">AKUN</span></div>
+        </div>
+        <div class="alert tip"><div class="alert-ico">💡</div><div>Ketik di A1, lalu tekan Tab untuk pindah ke sel berikutnya. Jauh lebih cepat!</div></div>
+        <button class="done-btn" onclick="markStep(this,'s1-3')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s1-4">
+      <div class="step-dot" onclick="markDone(this)">4</div>
+      <div class="step-body">
+        <div class="step-title">Buka Akses Spreadsheet ke Publik</div>
+        <div class="step-desc">Agar dashboard bisa membaca data, Spreadsheet perlu dibuka aksesnya:</div>
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">1</span><span>Klik tombol <strong>"Share"</strong> (pojok kanan atas, warna hijau/biru)</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">2</span><span>Di bagian bawah popup, cari <strong>"General access"</strong></span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">3</span><span>Ubah dari <strong>"Restricted"</strong> menjadi <strong>"Anyone with the link"</strong></span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">4</span><span>Pastikan role-nya <strong>"Viewer"</strong> (bukan Editor)</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">5</span><span>Klik <strong>"Done"</strong></span></div>
+          </div>
+        </div>
+        <button class="done-btn" onclick="markStep(this,'s1-4')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s1-5">
+      <div class="step-dot" onclick="markDone(this)">5</div>
+      <div class="step-body">
+        <div class="step-title">Salin Spreadsheet ID</div>
+        <div class="step-desc">Spreadsheet ID ada di URL browser kamu. Contoh URL:</div>
+        <div class="code-block">
+          <div class="code-header">URL Spreadsheet</div>
+          <div class="code-body">docs.google.com/spreadsheets/d/<span style="background:rgba(74,222,128,.2);color:#4ade80;padding:2px 4px;border-radius:3px">1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms</span>/edit</div>
+        </div>
+        <div class="step-desc">Bagian yang di-highlight itulah <strong>Spreadsheet ID</strong> kamu. Copy dan simpan — akan dipakai nanti.</div>
+        <button class="done-btn" onclick="markStep(this,'s1-5')">✓ Sudah selesai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 2: APPS SCRIPT -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="appsscript">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">
+      <h2>Setup Google Apps Script</h2>
+      <p>Apps Script adalah "otak" bot WA — menerima pesan dan menyimpan ke Sheets</p>
+    </div>
+  </div>
+
+  <div class="alert info">
+    <div class="alert-ico">ℹ️</div>
+    <div><strong>Apa itu Apps Script?</strong> Ini seperti program mini gratis dari Google yang berjalan di cloud. Kamu tidak perlu bayar server atau hosting apapun untuk bagian ini.</div>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item" id="s2-1">
+      <div class="step-dot">1</div>
+      <div class="step-body">
+        <div class="step-title">Buka Google Apps Script</div>
+        <div class="step-desc">Buka tab baru di browser → pergi ke <a href="https://script.google.com" target="_blank" style="color:var(--blue);font-weight:700">script.google.com</a> → login dengan akun Google yang sama → klik <strong>"New Project"</strong></div>
+        <button class="done-btn" onclick="markStep(this,'s2-1')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s2-2">
+      <div class="step-dot">2</div>
+      <div class="step-body">
+        <div class="step-title">Paste Code dari Generator</div>
+        <div class="step-desc">Di halaman Apps Script, ada area kode dengan tulisan <code>function myFunction() {}</code>. Hapus semua itu, lalu paste isi file <strong>Code.gs</strong> yang sudah kamu download dari generator.</div>
+        <div class="alert warn"><div class="alert-ico">⚠️</div><div>Pastikan kamu menghapus SEMUA kode lama dulu sebelum paste. Klik di dalam area kode → Ctrl+A → Delete → baru paste.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s2-2')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s2-3">
+      <div class="step-dot">3</div>
+      <div class="step-body">
+        <div class="step-title">Simpan Project</div>
+        <div class="step-desc">Tekan <strong>Ctrl+S</strong> (atau klik ikon disket/save) → beri nama project, misalnya <strong>"Bot Keuangan Keluarga"</strong> → klik OK</div>
+        <button class="done-btn" onclick="markStep(this,'s2-3')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s2-4">
+      <div class="step-dot">4</div>
+      <div class="step-body">
+        <div class="step-title">Deploy sebagai Web App</div>
+        <div class="step-desc">Ini langkah terpenting! Klik menu <strong>"Deploy"</strong> (pojok kanan atas) → <strong>"New deployment"</strong></div>
+        <div class="card">
+          <div class="card-title">⚙️ Pengaturan Deploy</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--light);border-radius:8px">
+              <span style="font-weight:700;min-width:140px">Select type:</span>
+              <span class="cmd-pill">Web app</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--light);border-radius:8px">
+              <span style="font-weight:700;min-width:140px">Execute as:</span>
+              <span class="cmd-pill">Me (email kamu)</span>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;padding:10px;background:var(--light);border-radius:8px">
+              <span style="font-weight:700;min-width:140px">Who has access:</span>
+              <span class="cmd-pill">Anyone</span>
+              <span style="color:var(--red);font-size:11px;font-weight:700">← Wajib pilih ini!</span>
+            </div>
+          </div>
+        </div>
+        <div class="step-desc" style="margin-top:8px">Klik <strong>"Deploy"</strong> → Google mungkin minta izin akses → klik <strong>"Authorize access"</strong> → pilih akun Google kamu → klik <strong>"Allow"</strong></div>
+        <button class="done-btn" onclick="markStep(this,'s2-4')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s2-5">
+      <div class="step-dot">5</div>
+      <div class="step-body">
+        <div class="step-title">Salin URL Web App</div>
+        <div class="step-desc">Setelah deploy berhasil, akan muncul <strong>"Web app URL"</strong>. Copy URL tersebut — bentuknya seperti ini:</div>
+        <div class="code-block">
+          <div class="code-header">Contoh URL Web App</div>
+          <div class="code-body"><span class="str">https://script.google.com/macros/s/AKfycb.../exec</span></div>
+        </div>
+        <div class="alert success"><div class="alert-ico">✅</div><div>Simpan URL ini! Akan dipakai di langkah Fonnte berikutnya.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s2-5')">✓ Sudah selesai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 3: FONNTE -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="fonnte">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">
+      <h2>Setup Fonnte (WhatsApp Gateway)</h2>
+      <p>Fonnte menghubungkan WhatsApp kamu dengan bot</p>
+    </div>
+  </div>
+
+  <div class="alert info">
+    <div class="alert-ico">ℹ️</div>
+    <div><strong>Apa itu Fonnte?</strong> Fonnte adalah layanan yang memungkinkan kamu mengirim dan menerima pesan WhatsApp secara otomatis. Gratis untuk penggunaan dasar.</div>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item" id="s3-1">
+      <div class="step-dot">1</div>
+      <div class="step-body">
+        <div class="step-title">Daftar & Login Fonnte</div>
+        <div class="step-desc">Buka <a href="https://fonnte.com" target="_blank" style="color:var(--blue);font-weight:700">fonnte.com</a> → klik <strong>"Register"</strong> → isi email & password → verifikasi email → login</div>
+        <button class="done-btn" onclick="markStep(this,'s3-1')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s3-2">
+      <div class="step-dot">2</div>
+      <div class="step-body">
+        <div class="step-title">Tambah Device (Hubungkan WA)</div>
+        <div class="step-desc">Di dashboard Fonnte → klik <strong>"Device"</strong> di menu kiri → klik <strong>"Add Device"</strong> → isi nama device (bebas, misal "Bot Keuangan") → klik <strong>"Add"</strong></div>
+        <button class="done-btn" onclick="markStep(this,'s3-2')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s3-3">
+      <div class="step-dot">3</div>
+      <div class="step-body">
+        <div class="step-title">Scan QR Code</div>
+        <div class="step-desc">Akan muncul QR code. Buka WhatsApp di HP kamu → <strong>titik tiga (⋮)</strong> → <strong>"Linked Devices"</strong> → <strong>"Link a Device"</strong> → scan QR code tersebut</div>
+        <div class="alert warn"><div class="alert-ico">⚠️</div><div>HP yang WA-nya di-scan harus tetap terhubung internet agar bot bisa berjalan. Jangan sampai HP mati atau WA logout.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s3-3')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s3-4">
+      <div class="step-dot">4</div>
+      <div class="step-body">
+        <div class="step-title">Salin Token Fonnte</div>
+        <div class="step-desc">Setelah QR berhasil di-scan, status device akan jadi <strong>"Connected"</strong>. Klik device tersebut → salin <strong>Token</strong> yang terlihat</div>
+        <div class="alert success"><div class="alert-ico">✅</div><div>Token ini sudah kamu masukkan saat mengisi form generator. Jadi langkah ini hanya konfirmasi.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s3-4')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s3-5">
+      <div class="step-dot">5</div>
+      <div class="step-body">
+        <div class="step-title">Pasang URL Webhook di Fonnte</div>
+        <div class="step-desc">Di dashboard Fonnte → klik <strong>"Device"</strong> → klik tombol <strong>"Edit"</strong> pada device kamu → scroll ke bawah sampai ketemu field <strong>"Webhook ?"</strong></div>
+        <div class="card">
+          <div class="card-title">📋 Cara Pasang Webhook</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">1</span><span>Login Fonnte → klik menu <strong>Device</strong> di kiri</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">2</span><span>Klik tombol <strong>Edit</strong> (ikon pensil) pada device kamu</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">3</span><span>Scroll ke bawah → cari field <strong>"Webhook ?"</strong> (bukan Webhook Connect, bukan Webhook Chaining)</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">4</span><span>Paste URL Apps Script kamu di field <strong>"Webhook ?"</strong> tersebut</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">5</span><span>Klik <strong>Save</strong> / <strong>Update</strong></span></div>
+          </div>
+        </div>
+        <div class="card" style="background:#1a1d2e;border-color:#2a2f45">
+          <div class="card-title" style="color:#7b82a0">🖼 Tampilan Field di Fonnte</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="font-size:12px;font-weight:700;color:#a0a8d0">Whitelist IP token</div>
+            <div style="background:#252840;border:1px solid #3a3f55;border-radius:6px;padding:10px;font-size:12px;color:#6b7280;font-family:monospace">123.123.123.122, 123.123.123.123</div>
+            <div style="font-size:12px;font-weight:700;color:#4ade80;display:flex;align-items:center;gap:6px">Webhook ? <span style="background:rgba(74,222,128,.2);color:#4ade80;font-size:10px;padding:2px 8px;border-radius:10px;font-family:sans-serif">← Paste di sini</span></div>
+            <div style="background:#252840;border:2px solid #4ade80;border-radius:6px;padding:10px;font-size:11px;color:#4ade80;font-family:monospace">https://script.google.com/macros/s/AKfycb.../exec</div>
+            <div style="font-size:11px;color:#6b7280;font-style:italic">Webhook url must allow POST and GET method</div>
+            <div style="font-size:12px;font-weight:700;color:#a0a8d0">Webhook Connect ?</div>
+            <div style="background:#252840;border:1px solid #3a3f55;border-radius:6px;padding:10px;font-size:12px;color:#3a3f55;font-family:monospace">https://fonnte.com/webhook.php <span style="color:#6b7280">← biarkan kosong</span></div>
+            <div style="font-size:12px;font-weight:700;color:#a0a8d0">Webhook Message Status ?</div>
+            <div style="background:#252840;border:1px solid #3a3f55;border-radius:6px;padding:10px;font-size:12px;color:#3a3f55;font-family:monospace">https://fonnte.com/webhook.php <span style="color:#6b7280">← biarkan kosong</span></div>
+          </div>
+        </div>
+        <div class="alert warn"><div class="alert-ico">⚠️</div><div>Pastikan isi hanya di field <strong>"Webhook ?"</strong> yang paling atas saja. Field Webhook Connect, Webhook Message Status, dan Webhook Chaining biarkan kosong.</div></div>
+        <div class="alert success"><div class="alert-ico">✅</div><div>Sekarang setiap pesan WA yang masuk akan diteruskan ke Apps Script kamu!</div></div>
+        <button class="done-btn" onclick="markStep(this,'s3-5')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s3-6">
+      <div class="step-dot">6</div>
+      <div class="step-body">
+        <div class="step-title">Setting Edit Checklist — Grup & Private</div>
+        <div class="step-desc">Masih di halaman device Fonnte, klik <strong>"Edit"</strong> pada device → cari bagian pengaturan checklist berikut dan pastikan settingnya sesuai:</div>
+        <div class="card">
+          <div class="card-title">⚙️ Pengaturan yang Harus Dicek</div>
+          <table style="width:100%;font-size:13px;border-collapse:collapse">
+            <tr style="background:var(--light)">
+              <th style="padding:8px 12px;font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left">Opsi</th>
+              <th style="padding:8px 12px;font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left">Nilai</th>
+              <th style="padding:8px 12px;font-size:11px;text-transform:uppercase;color:var(--muted);text-align:left">Keterangan</th>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px;font-weight:700">Private Message</td>
+              <td style="padding:10px 12px"><span style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✓ Aktifkan</span></td>
+              <td style="padding:10px 12px;color:var(--muted)">Agar bot bisa membalas pesan pribadi (chat 1-1)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px;font-weight:700">Group Message</td>
+              <td style="padding:10px 12px"><span style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✓ Aktifkan</span></td>
+              <td style="padding:10px 12px;color:var(--muted)">Agar bot bisa baca & balas pesan di grup WA keluarga</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px;font-weight:700">Reply Webhook</td>
+              <td style="padding:10px 12px"><span style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✓ Aktifkan</span></td>
+              <td style="padding:10px 12px;color:var(--muted)">Agar semua pesan diteruskan ke webhook (Apps Script)</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--border)">
+              <td style="padding:10px 12px;font-weight:700">Auto Reply</td>
+              <td style="padding:10px 12px"><span style="background:#fee2e2;color:#991b1b;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✗ Matikan</span></td>
+              <td style="padding:10px 12px;color:var(--muted)">Jangan aktifkan — nanti bentrok dengan bot kita</td>
+            </tr>
+            <tr>
+              <td style="padding:10px 12px;font-weight:700">Autoread</td>
+              <td style="padding:10px 12px"><span style="background:#dcfce7;color:#166534;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">✓ Aktifkan (On)</span></td>
+              <td style="padding:10px 12px;color:var(--muted)">Agar pesan otomatis terbaca — wajib untuk chatbot</td>
+            </tr>
+          </table>
+        </div>
+        <div class="alert warn">
+          <div class="alert-ico">⚠️</div>
+          <div><strong>Penting:</strong> Kalau "Group Message" tidak diaktifkan, bot tidak akan merespons perintah yang dikirim di grup WA keluarga.</div>
+        </div>
+        <div class="alert tip">
+          <div class="alert-ico">💡</div>
+          <div><strong>Tips Group ID:</strong> Setelah semua aktif, kirim perintah <span style="font-family:monospace;font-size:12px;background:#1a1d2e;color:#4ade80;padding:2px 6px;border-radius:4px">cekgroup</span> dari dalam grup WA → bot akan balas ke chat privatmu dengan Group ID. Salin ID tersebut untuk konfigurasi lanjutan.</div>
+        </div>
+        <button class="done-btn" onclick="markStep(this,'s3-6')">✓ Sudah selesai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 4: DASHBOARD / NETLIFY -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="netlify">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">
+      <h2>Pasang Dashboard di Netlify</h2>
+      <p>Dashboard adalah halaman web untuk melihat grafik keuangan secara visual</p>
+    </div>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-item" id="s4-1">
+      <div class="step-dot">1</div>
+      <div class="step-body">
+        <div class="step-title">Daftar Akun Netlify</div>
+        <div class="step-desc">Buka <a href="https://netlify.com" target="_blank" style="color:var(--blue);font-weight:700">netlify.com</a> → klik <strong>"Sign up"</strong> → pilih <strong>"Sign up with Email"</strong> atau login dengan Google</div>
+        <button class="done-btn" onclick="markStep(this,'s4-1')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s4-2">
+      <div class="step-dot">2</div>
+      <div class="step-body">
+        <div class="step-title">Upload Dashboard</div>
+        <div class="step-desc">Di Netlify dashboard → klik <strong>"Add new site"</strong> → pilih <strong>"Deploy manually"</strong> → akan ada area drag & drop</div>
+        <div class="card">
+          <div style="border:2px dashed var(--border);border-radius:10px;padding:24px;text-align:center;color:var(--muted)">
+            <div style="font-size:32px;margin-bottom:8px">📂</div>
+            <div style="font-weight:700;margin-bottom:4px">Drag & Drop file index.html di sini</div>
+            <div style="font-size:12px">atau klik untuk pilih file</div>
+          </div>
+        </div>
+        <div class="step-desc" style="margin-top:8px">Ambil file <strong>index.html</strong> dari hasil download generator → drag ke area tersebut → tunggu upload selesai</div>
+        <button class="done-btn" onclick="markStep(this,'s4-2')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s4-3">
+      <div class="step-dot">3</div>
+      <div class="step-body">
+        <div class="step-title">Ganti Nama Site</div>
+        <div class="step-desc">Setelah upload, kamu dapat URL acak seperti <code>jolly-beaver-123.netlify.app</code>. Untuk menggantinya:</div>
+        <div class="card">
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+            <div style="display:flex;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">1</span><span>Klik <strong>"Site configuration"</strong> di menu kiri</span></div>
+            <div style="display:flex;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">2</span><span>Cari bagian <strong>"Site name"</strong> → klik <strong>"Change site name"</strong></span></div>
+            <div style="display:flex;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">3</span><span>Ketik nama yang kamu mau, misal: <strong>keuangan-keluargabudi</strong></span></div>
+            <div style="display:flex;gap:8px"><span style="background:var(--green);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0">4</span><span>URL jadi: <code>keuangan-keluargabudi.netlify.app</code> ✅</span></div>
+          </div>
+        </div>
+        <button class="done-btn" onclick="markStep(this,'s4-3')">✓ Sudah selesai</button>
+      </div>
+    </div>
+
+    <div class="step-item" id="s4-4">
+      <div class="step-dot">4</div>
+      <div class="step-body">
+        <div class="step-title">Test Dashboard</div>
+        <div class="step-desc">Buka URL dashboard kamu di browser → pastikan data muncul. Kalau masih kosong, coba kirim dulu beberapa transaksi via WA, lalu refresh halaman.</div>
+        <div class="alert success"><div class="alert-ico">🎉</div><div>Selamat! Setup sudah selesai. Dashboard akan auto-refresh setiap 30 detik secara otomatis.</div></div>
+        <button class="done-btn" onclick="markStep(this,'s4-4')">✓ Sudah selesai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO DASHBOARD -->
+  <div style="margin-top:28px">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px">
+      📊 Contoh Tampilan Dashboard
+      <span class="tag tag-new">Preview</span>
+    </div>
+    <div class="demo-wrap">
+      <div class="demo-title">● LIVE &nbsp; Catatan Pengeluaran Keluarga</div>
+      <div class="demo-kpis">
+        <div class="demo-kpi" style="--c:#00c07f">
+          <div class="demo-kpi-ico">💰</div>
+          <div class="demo-kpi-lbl">Pemasukan</div>
+          <div class="demo-kpi-val">Rp 11,8Jt</div>
+          <div class="demo-kpi-sub">12 transaksi</div>
+        </div>
+        <div class="demo-kpi" style="--c:#ef4444">
+          <div class="demo-kpi-ico">💸</div>
+          <div class="demo-kpi-lbl">Pengeluaran</div>
+          <div class="demo-kpi-val">Rp 8,2Jt</div>
+          <div class="demo-kpi-sub">34 transaksi</div>
+        </div>
+        <div class="demo-kpi" style="--c:#2563eb">
+          <div class="demo-kpi-ico">🏦</div>
+          <div class="demo-kpi-lbl">Saldo Akhir</div>
+          <div class="demo-kpi-val">Rp 5,4Jt</div>
+          <div class="demo-kpi-sub">✓ Surplus</div>
+        </div>
+        <div class="demo-kpi" style="--c:#f59e0b">
+          <div class="demo-kpi-ico">📈</div>
+          <div class="demo-kpi-lbl">Rasio</div>
+          <div class="demo-kpi-val">69%</div>
+          <div class="demo-kpi-sub">🟡 Waspada</div>
+        </div>
+      </div>
+      <div class="demo-bars">
+        <div class="demo-card">
+          <div class="demo-card-title">Top Pengeluaran</div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Kewajiban</span><span class="demo-bar-val">Rp 3,7Jt</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:100%;background:#ef4444"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Keluarga</span><span class="demo-bar-val">Rp 2,1Jt</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:57%;background:#f59e0b"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Transportasi</span><span class="demo-bar-val">Rp 1,2Jt</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:32%;background:#7c3aed"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Rumah Tangga</span><span class="demo-bar-val">Rp 870K</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:23%;background:#2563eb"></div></div></div>
+        </div>
+        <div class="demo-card">
+          <div class="demo-card-title">Saldo Per Akun</div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Mandiri</span><span class="demo-bar-val">Rp 2,8Jt</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:100%;background:#00c07f"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">BCA</span><span class="demo-bar-val">Rp 1,4Jt</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:50%;background:#00c07f"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Bank Jateng</span><span class="demo-bar-val">Rp 980K</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:35%;background:#00c07f"></div></div></div>
+          <div class="demo-bar-item"><div class="demo-bar-top"><span class="demo-bar-name">Cash</span><span class="demo-bar-val">Rp 220K</span></div><div class="demo-bar-track"><div class="demo-bar-fill" style="width:8%;background:#f59e0b"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 5: PERINTAH WA -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="perintah">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">
+      <h2>Cara Pakai — Perintah WhatsApp</h2>
+      <p>Kirim perintah ini ke nomor WA yang terhubung ke bot</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📤 Catat Pengeluaran</div>
+    <table class="cmd-table">
+      <tr><th>Format</th><th>Contoh</th><th>Keterangan</th></tr>
+      <tr>
+        <td><span class="cmd-pill">out [kategori] [nominal] [akun] [catatan]</span></td>
+        <td><span class="cmd-pill">out makan 25000 cash nasi goreng</span></td>
+        <td>Catat pengeluaran makan Rp 25.000 dari akun cash</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><span class="cmd-pill">out listrik 310000 mandiri</span></td>
+        <td>Bayar listrik Rp 310.000 dari mandiri</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><span class="cmd-pill">out sekolah 2000000 bca spp januari</span></td>
+        <td>SPP sekolah Rp 2 juta dari BCA</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📥 Catat Pemasukan</div>
+    <table class="cmd-table">
+      <tr><th>Format</th><th>Contoh</th><th>Keterangan</th></tr>
+      <tr>
+        <td><span class="cmd-pill">in [kategori] [nominal] [akun] [catatan]</span></td>
+        <td><span class="cmd-pill">in gaji 3500000 mandiri gaji maret</span></td>
+        <td>Terima gaji Rp 3,5 juta ke mandiri</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><span class="cmd-pill">in bonus 500000 bca bonus proyek</span></td>
+        <td>Bonus Rp 500 ribu masuk ke BCA</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔁 Transfer Antar Rekening</div>
+    <table class="cmd-table">
+      <tr><th>Format</th><th>Contoh</th><th>Keterangan</th></tr>
+      <tr>
+        <td><span class="cmd-pill">pindah [nominal] [dari] [ke] [catatan]</span></td>
+        <td><span class="cmd-pill">pindah 500000 mandiri cash tarik tunai</span></td>
+        <td>Tarik tunai Rp 500 ribu dari Mandiri</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 Cek Laporan & Info</div>
+    <table class="cmd-table">
+      <tr><th>Perintah</th><th>Fungsi</th></tr>
+      <tr><td><span class="cmd-pill">cek</span></td><td>Laporan bulan ini (saldo, pemasukan, pengeluaran)</td></tr>
+      <tr><td><span class="cmd-pill">cek 3 2026</span></td><td>Laporan bulan Maret 2026</td></tr>
+      <tr><td><span class="cmd-pill">neraca</span></td><td>Saldo semua rekening saat ini</td></tr>
+      <tr><td><span class="cmd-pill">dashboard</span></td><td>Kirim link dashboard</td></tr>
+      <tr><td><span class="cmd-pill">cek kategori out</span></td><td>Lihat semua kategori pengeluaran</td></tr>
+      <tr><td><span class="cmd-pill">cek kategori in</span></td><td>Lihat semua kategori pemasukan</td></tr>
+      <tr><td><span class="cmd-pill">cek fitur</span></td><td>Lihat semua fitur yang tersedia</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🏦 Tabungan</div>
+    <table class="cmd-table">
+      <tr><th>Perintah</th><th>Fungsi</th></tr>
+      <tr><td><span class="cmd-pill">tabung 500000 liburan</span></td><td>Tambah tabungan Rp 500 ribu untuk liburan</td></tr>
+      <tr><td><span class="cmd-pill">set tabungan 10000000</span></td><td>Set target tabungan Rp 10 juta</td></tr>
+    </table>
+  </div>
+
+  <!-- WA Preview -->
+  <div style="margin-top:20px">
+    <div style="font-size:14px;font-weight:700;margin-bottom:12px">💬 Contoh Balasan Bot</div>
+    <div class="wa-preview">
+      <div class="wa-header">
+        <div class="wa-avatar">🤖</div>
+        <div>
+          <div class="wa-name">Bot Keuangan</div>
+          <div class="wa-status">● online</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;font-size:12px;color:rgba(255,255,255,.4)">Kamu kirim:</div>
+      <div class="wa-bubble wa-sent" style="margin-left:auto;margin-bottom:16px">out makan 25000 cash nasi goreng</div>
+      <div style="display:flex;gap:8px;margin-bottom:8px;font-size:12px;color:rgba(255,255,255,.4)">Balasan bot:</div>
+      <div class="wa-bubble">🔴⬇ *PENGELUARAN TERCATAT*
+━━━━━━━━━━━━━━━━━━
+
+📅 11 Mar 2026 14:32
+🏷 Kelompok : Rumah Tangga
+📂 Kategori : makan
+💸 Nominal : Rp 25.000
+
+━━━━━━━━━━━━━━━━━━
+💰 Saldo Global : Rp 5.350.000
+📆 Saldo Awal Bulan : Rp 3.200.000
+🟢 IN Bulan Ini : Rp 8.500.000
+🔴 OUT Bulan Ini : Rp 5.875.000
+🧮 Saldo Bulan Ini : Rp 5.825.000
+📈 Rasio : 69%
+🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜</div>
+      <div class="wa-time">14:32 ✓✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- BAGIAN 6: FAQ -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="section" id="faq">
+  <div class="section-header">
+    <div class="section-num">?</div>
+    <div class="section-title">
+      <h2>FAQ & Troubleshooting</h2>
+      <p>Pertanyaan yang sering ditanyakan</p>
+    </div>
+  </div>
+
+  <div id="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Bot tidak membalas pesan saya <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Cek 3 hal: <br/>1. <strong>HP yang WA-nya dipakai harus tetap online</strong> dan WA tidak logout<br/>2. Pastikan webhook URL di Fonnte sudah benar (URL exec Apps Script)<br/>3. Coba kirim perintah <code>cek</code> — kalau tetap tidak ada balasan, buka Apps Script → Executions untuk lihat error</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Dashboard menampilkan data 0 / kosong <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Kemungkinan penyebab:<br/>1. <strong>Spreadsheet belum dibuka aksesnya</strong> — pastikan Share → Anyone with the link → Viewer<br/>2. Nama tab sheet bukan <strong>DATA</strong> (huruf besar semua)<br/>3. Header baris pertama salah — pastikan: TANGGAL, TIPE, KATEGORI, JUMLAH, KETERANGAN, NOMOR, KELOMPOK, AKUN<br/>4. Belum ada transaksi sama sekali — coba kirim dulu lewat WA</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Muncul error "Akun tidak valid" saat catat transaksi <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Nama akun yang kamu ketik tidak ada di daftar akun. Cek file Code.gs — lihat bagian <code>var daftarAkun</code> untuk tahu akun apa saja yang valid. Nama akun harus <strong>huruf kecil</strong>, contoh: <code>mandiri</code> bukan <code>Mandiri</code></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Muncul error "Kategori tidak valid" <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Kirim perintah <code>cek kategori out</code> (untuk pengeluaran) atau <code>cek kategori in</code> (untuk pemasukan) — bot akan balas dengan daftar kategori yang valid.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Bagaimana kalau HP mati / WA logout? <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Bot akan berhenti sementara. Setelah HP hidup dan WA online kembali, bot otomatis aktif lagi. Transaksi yang dikirim saat bot mati tidak akan masuk — perlu diinput ulang manual.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Bisakah dipakai lebih dari 2 orang? <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Bisa! Tambahkan nomor WA di bagian <code>var userMap</code> di file Code.gs, lalu deploy ulang Apps Script. Tidak ada batasan jumlah anggota.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Apakah data saya aman? <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Data tersimpan di Google Sheets milik kamu sendiri — bukan di server orang lain. Hanya kamu yang punya akses ke Spreadsheet tersebut (kecuali kamu share ke orang lain).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Apakah ini gratis selamanya? <span class="faq-arr">▼</span></div>
+      <div class="faq-a">Ya, semua komponen gratis:<br/>• <strong>Google Sheets</strong> — gratis (15GB storage per akun Google)<br/>• <strong>Google Apps Script</strong> — gratis (6 menit/eksekusi, cukup untuk penggunaan normal)<br/>• <strong>Fonnte</strong> — gratis untuk penggunaan dasar<br/>• <strong>Netlify</strong> — gratis (bandwidth 100GB/bulan, lebih dari cukup untuk dashboard statis)</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:40px 0 0;border-top:1px solid var(--border);margin-top:20px">
+  <div style="font-size:24px;margin-bottom:8px">🎉</div>
+  <div style="font-size:18px;font-weight:800;margin-bottom:6px">Setup Selesai!</div>
+  <div style="font-size:13px;color:var(--muted)">Sekarang kamu bisa mencatat keuangan keluarga hanya lewat WhatsApp</div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+function scrollTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleFaq(el){
+  var ans = el.nextElementSibling;
+  var isOpen = ans.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-a').forEach(function(a){ a.classList.remove('open'); });
+  document.querySelectorAll('.faq-q').forEach(function(q){ q.classList.remove('open'); });
+  if(!isOpen){ ans.classList.add('open'); el.classList.add('open'); }
+}
+
+function markStep(btn, id){
+  var item = document.getElementById(id);
+  if(item){
+    item.querySelector('.step-dot').style.background = 'var(--green)';
+    item.querySelector('.step-dot').style.borderColor = 'var(--green)';
+    item.querySelector('.step-dot').style.color = '#fff';
+    item.querySelector('.step-dot').innerHTML = '✓';
+  }
+  btn.classList.add('checked');
+  btn.innerHTML = '✓ Selesai!';
+}
+
+function copyText(text){
+  navigator.clipboard.writeText(text).then(function(){
+    alert('Disalin!');
+  });
+}
+
+// Highlight active nav on scroll
+var sections = ['persiapan','spreadsheet','appsscript','fonnte','netlify','perintah','faq'];
+window.addEventListener('scroll', function(){
+  var scrollY = window.scrollY + 80;
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.offsetTop <= scrollY && el.offsetTop + el.offsetHeight > scrollY){
+      document.querySelectorAll('.nav-link').forEach(function(l){ l.classList.remove('active'); });
+      var link = document.querySelector('.nav-link[href="#'+id+'"]');
+      if(link) link.classList.add('active');
+    }
+  });
+});
+
+// Animate demo bars on load
+setTimeout(function(){
+  document.querySelectorAll('.demo-bar-fill').forEach(function(el){
+    var w = el.style.width;
+    el.style.width = '0';
+    setTimeout(function(){ el.style.width = w; }, 300);
+  });
+}, 500);
+</script>
+</body>
+</html>
